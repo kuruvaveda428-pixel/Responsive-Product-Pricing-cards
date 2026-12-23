@@ -1,0 +1,226 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+    padding: 30px 15px;
+}
+
+/* Header */
+
+header {
+    text-align: center;
+    margin: 20px 0 35px;
+}
+
+header h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #64748b;
+}
+
+/* Billing Toggle */
+
+.billing-toggle {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.switch {
+    position: relative;
+    width: 55px;
+    height: 28px;
+}
+
+.switch input {
+    display: none;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+    background: #94a3b8;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+.slider::before {
+    content: "";
+    position: absolute;
+    height: 20px;
+    width: 20px;
+    left: 4px;
+    bottom: 4px;
+    background: white;
+    border-radius: 50%;
+    transition: 0.4s;
+}
+
+.switch input:checked + .slider {
+    background: #2563eb;
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(27px);
+}
+
+.discount {
+    color: #16a34a;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+/* Pricing Cards */
+
+.pricing-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    max-width: 1100px;
+    margin: auto;
+}
+
+.pricing-card {
+    position: relative;
+    background: white;
+    padding: 35px 25px;
+    border-radius: 12px;
+    text-align: center;
+    overflow: hidden;
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Hover Effects */
+
+.pricing-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px #00000020;
+}
+
+.pricing-card h2 {
+    margin-bottom: 10px;
+}
+
+.pricing-card p {
+    color: #64748b;
+}
+
+.price {
+    display: inline-block;
+    color: #2563eb;
+    font-size: 35px;
+    margin-top: 25px;
+}
+
+.billing-period {
+    color: #64748b;
+}
+
+.pricing-card ul {
+    list-style: none;
+    margin: 25px 0;
+}
+
+.pricing-card li {
+    padding: 10px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #1d4ed8;
+    transform: scale(1.04);
+}
+
+/* Badge Ribbons */
+
+.badge {
+    position: absolute;
+    top: 15px;
+    right: -32px;
+    width: 130px;
+    padding: 7px;
+    color: white;
+    background: #16a34a;
+    font-size: 12px;
+    font-weight: bold;
+    transform: rotate(45deg);
+}
+
+.popular {
+    border: 2px solid #2563eb;
+}
+
+.popular .badge {
+    background: #2563eb;
+}
+
+.best-value .badge {
+    background: #ea580c;
+}
+
+/* Footer */
+
+footer {
+    text-align: center;
+    margin-top: 50px;
+    color: #64748b;
+}
+
+/* Responsive Design */
+
+@media (max-width: 850px) {
+    .pricing-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .pricing-container {
+        grid-template-columns: 1fr;
+    }
+
+    header h1 {
+        font-size: 27px;
+    }
+
+    .billing-toggle {
+        flex-wrap: wrap;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
